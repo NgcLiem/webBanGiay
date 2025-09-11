@@ -198,18 +198,21 @@ body {
 
 /* Products Section */
 .products {
-    padding: 4rem 0;
+    padding: 4rem 0 2rem;
     background: #f8f9fa;
 }
 
 .section-title {
     text-align: center;
-    font-size: 2.5rem;
     margin-bottom: 3rem;
     color: #333;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.products-grid {
+.products-grid-top {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
@@ -289,7 +292,7 @@ body {
 .hot-products {
     background: white;
     border-radius: 15px;
-    padding: 2rem;
+    padding: 4rem 2rem 2rem;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
     max-width: 1200px;
     margin: 0 auto;
@@ -300,15 +303,7 @@ body {
     margin-bottom: 2rem;
 }
 
-.section-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #333;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.products-grid {
+.products-grid-bottom {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
@@ -386,13 +381,18 @@ body {
     font-size: 1.1rem;
 }
 
+.accessories {
+    padding: 2rem 0 2rem;
+    background: #f8f9fa;
+}
+
 .accessories-section {
-    margin-top: 3rem;
+    margin-top: 2rem;
 }
 
 .accessories-title {
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: 600;
     color: #333;
     margin-bottom: 2rem;

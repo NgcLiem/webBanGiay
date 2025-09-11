@@ -16,8 +16,8 @@
             <div class="logo">DONIDG STUDIO</div>
             <ul class="nav-menu">
                 <li><a href="#home">Giới Thiệu</a></li>
-                <li><a href="#products">Sản Phẩm</a></li>
-                <li><a href="#adidas">Adidas</a></li>
+                <li><a href="#products">Sản Phẩm Mới</a></li>
+                <li><a href="#products-hot">Sản Phẩm Hot</a></li>
                 <li><a href="#jordan">Jordan</a></li>
                 <li><a href="#yeezy">Yeezy</a></li>
                 <li><a href="#brands">Other Brands</a></li>
@@ -83,7 +83,7 @@
     <section class="products" id="products">
         <div class="container">
             <h2 class="section-title">Sản phẩm mới</h2>
-            <div class="products-grid">
+            <div class="products-grid-top">
                 <div class="product-card">
                     <div class="product-image"></div>
                     <div class="product-info">
@@ -155,65 +155,70 @@
     </section>
 
     <!-- ---------------------------------------------------------------------------------------------------------------------- -->
-    <section class="hot-products">
-        <div class="section-header">
-            <h2 class="section-title">Sản phẩm hot</h2>
+    <section class="hot-products" id="products-hot">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Sản phẩm hot</h2>
+            </div>
+
+            <!-- Hot Products Grid -->
+            <div class="products-grid-bottom">
+                <!-- Nike Pegasus Trail -->
+                <div class="product-card-hot product-1">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-image">
+                        <div class="shoe-placeholder">👟</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Nike Pegasus Trail</div>
+                        <div class="product-price">3.600.000 ₫</div>
+                    </div>
+                </div>
+
+                <!-- Nike Quest 5 -->
+                <div class="product-card-hot product-2">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-image">
+                        <div class="shoe-placeholder">👟</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Nike Quest 5</div>
+                        <div class="product-price">2.500.000 ₫</div>
+                    </div>
+                </div>
+
+                <!-- Adidas Gazalas Cloud White -->
+                <div class="product-card-hot product-3">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-image">
+                        <div class="shoe-placeholder">👟</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Adidas Gazalas Cloud White</div>
+                        <div class="product-price">3.800.000 ₫</div>
+                    </div>
+                </div>
+
+                <!-- Puma Slipstream Green -->
+                <div class="product-card-hot product-4">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-image">
+                        <div class="shoe-placeholder">👟</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Puma Slipstream Green</div>
+                        <div class="product-price">2.800.000 ₫</div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <!-- Hot Products Grid -->
-        <div class="products-grid">
-            <!-- Nike Pegasus Trail -->
-            <div class="product-card-hot product-1">
-                <div class="product-badge">Sale</div>
-                <div class="product-image">
-                    <div class="shoe-placeholder">👟</div>
-                </div>
-                <div class="product-info">
-                    <div class="product-name">Nike Pegasus Trail</div>
-                    <div class="product-price">3.600.000 ₫</div>
-                </div>
+    </section>
+    <!-- Accessories Section -->
+    <section class="accessories" id="other">
+        <div class="container">
+            <div class="accessories-section">
+                <h2 class="accessories-title">Phụ kiện</h2>
             </div>
-
-            <!-- Nike Quest 5 -->
-            <div class="product-card-hot product-2">
-                <div class="product-badge">Sale</div>
-                <div class="product-image">
-                    <div class="shoe-placeholder">👟</div>
-                </div>
-                <div class="product-info">
-                    <div class="product-name">Nike Quest 5</div>
-                    <div class="product-price">2.500.000 ₫</div>
-                </div>
-            </div>
-
-            <!-- Adidas Gazalas Cloud White -->
-            <div class="product-card-hot product-3">
-                <div class="product-badge">Sale</div>
-                <div class="product-image">
-                    <div class="shoe-placeholder">👟</div>
-                </div>
-                <div class="product-info">
-                    <div class="product-name">Adidas Gazalas Cloud White</div>
-                    <div class="product-price">3.800.000 ₫</div>
-                </div>
-            </div>
-
-            <!-- Puma Slipstream Green -->
-            <div class="product-card-hot product-4">
-                <div class="product-badge">Sale</div>
-                <div class="product-image">
-                    <div class="shoe-placeholder">👟</div>
-                </div>
-                <div class="product-info">
-                    <div class="product-name">Puma Slipstream Green</div>
-                    <div class="product-price">2.800.000 ₫</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Accessories Section -->
-        <div class="accessories-section">
-            <h1 class="accessories-title" id="other">Phụ kiện</h1>
             <div class="accessories-grid">
                 <!-- Dây giày flat đen -->
                 <div class="product-card-hot product-5">
@@ -259,7 +264,6 @@
                     </div>
                 </div>
             </div>
-        </div>
     </section>
 
     <!-- Footer -->
@@ -298,9 +302,7 @@
         </div>
     </footer>
 
-    <!-- 
-container // xem như 1 cái hộp lớn bao quanh tất cả nội dung
-section-title // tiêu đề của từng section(bị dính)   
+    <!--
 
 products-grid // lưới sản phẩm
 product-image // hình ảnh sản phẩm
