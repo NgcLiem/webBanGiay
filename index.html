@@ -7,6 +7,8 @@
     <title>DONIDG STUDIO - Sneaker Store</title>
     <link rel="stylesheet" href="./assets/style.css">
     <script src="./main.js" defer></script>
+    <link rel="stylesheet"
+        href="./assets/font/font/fontawesome-free-7.0.0-web/fontawesome-free-7.0.0-web/css/all.min.css">
 </head>
 
 <body>
@@ -18,16 +20,45 @@
                 <li><a href="#home">Giới Thiệu</a></li>
                 <li><a href="#products">Sản Phẩm Mới</a></li>
                 <li><a href="#products-hot">Sản Phẩm Hot</a></li>
-                <li><a href="#jordan">Jordan</a></li>
-                <li><a href="#yeezy">Yeezy</a></li>
-                <li><a href="#brands">Other Brands</a></li>
-                <li><a href="#sale">Sale</a></li>
+                <li><a href="#sale">Tất cả sản phẩm</a></li>
                 <li><a href="#other">Phụ Kiện</a></li>
             </ul>
             <div class="nav-icons">
-                <span>🔍</span>
-                <span>👤</span>
-                <span>🛒</span>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <span><i class="fa-regular fa-user"></i></span>
+                <div class="cart-container">
+                    <button class="cart-button" id="cartButton">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <div class="cart-badge" id="cartBadge">0</div>
+                    </button>
+
+                    <!-- Cart Dropdown -->
+                    <div class="cart-dropdown" id="cartDropdown">
+                        <div class="cart-header">
+                            Giỏ Hàng Của Bạn
+                        </div>
+                        <div class="cart-items" id="cartItems">
+                            <div class="empty-cart">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <p>Giỏ hàng trống</p>
+                            </div>
+                        </div>
+                        <div class="cart-footer" id="cartFooter" style="display: none;">
+                            <div class="cart-total">
+                                <span>Tổng cộng:</span>
+                                <span id="cartTotal">0₫</span>
+                            </div>
+                            <button class="checkout-btn" onclick="checkout()">
+                                Thanh Toán
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
             </div>
         </nav>
     </header>
@@ -82,75 +113,78 @@
     <!-- Products Section -->
     <section class="products" id="products">
         <div class="container">
-            <h2 class="section-title">Sản phẩm mới</h2>
-            <div class="products-grid-top">
-                <div class="product-card">
-                    <div class="product-image"></div>
-                    <div class="product-info">
-                        <h3>Nike Air Max 270</h3>
-                        <div class="product-price">2.500.000đ</div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
-                    <div class="product-info">
-                        <h3>Adidas Ultraboost 22</h3>
-                        <div class="product-price">3.200.000đ</div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #f093fb, #f5576c);"></div>
-                    <div class="product-info">
-                        <h3>Jordan 1 Retro High</h3>
-                        <div class="product-price">4.500.000đ</div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #4facfe, #00f2fe);"></div>
-                    <div class="product-info">
-                        <h3>Yeezy Boost 350 V2</h3>
-                        <div class="product-price">5.800.000đ</div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #43e97b, #38f9d7);"></div>
-                    <div class="product-info">
-                        <h3>Nike Dunk Low</h3>
-                        <div class="product-price">2.800.000đ</div>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #fa709a, #fee140);"></div>
-                    <div class="product-info">
-                        <h3>Adidas Stan Smith</h3>
-                        <div class="product-price">1.900.000đ</div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #737585, #2a1c8a);"></div>
-                    <div class="product-info">
-                        <h3>Adidas Stan Smith</h3>
-                        <div class="product-price">2.000.000đ</div>
-                    </div>
-                </div>
-
-                <div class="product-card">
-                    <div class="product-image" style="background: linear-gradient(45deg, #719718, #fee140);"></div>
-                    <div class="product-info">
-                        <h3>Adidas Stan Smith</h3>
-                        <div class="product-price">3.000.000đ</div>
-                    </div>
+            <div class="section-header">
+                <h2 class="section-title">Sản phẩm mới</h2>
+                <a href="tat-ca-phu-kien.html" class="view-all">Xem tất cả &raquo;</a>
+            </div>
+        </div>
+        <div class="products-grid-top">
+            <div class="product-card">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Nike Air Max 270</h3>
+                    <div class="product-price">2.500.000đ</div>
                 </div>
             </div>
-            <div class="pagination">
-                <button class="active">1</button>
-                <button>2</button>
-                <button>3</button>
-                <button>4</button>
-                <button>5</button>
-                <button>...</button>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                <div class="product-info">
+                    <h3>Adidas Ultraboost 22</h3>
+                    <div class="product-price">3.200.000đ</div>
+                </div>
             </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #f093fb, #f5576c);"></div>
+                <div class="product-info">
+                    <h3>Jordan 1 Retro High</h3>
+                    <div class="product-price">4.500.000đ</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #4facfe, #00f2fe);"></div>
+                <div class="product-info">
+                    <h3>Yeezy Boost 350 V2</h3>
+                    <div class="product-price">5.800.000đ</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #43e97b, #38f9d7);"></div>
+                <div class="product-info">
+                    <h3>Nike Dunk Low</h3>
+                    <div class="product-price">2.800.000đ</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #fa709a, #fee140);"></div>
+                <div class="product-info">
+                    <h3>Adidas Stan Smith</h3>
+                    <div class="product-price">1.900.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #737585, #2a1c8a);"></div>
+                <div class="product-info">
+                    <h3>Adidas Stan Smith</h3>
+                    <div class="product-price">2.000.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(45deg, #719718, #fee140);"></div>
+                <div class="product-info">
+                    <h3>Adidas Stan Smith</h3>
+                    <div class="product-price">3.000.000đ</div>
+                </div>
+            </div>
+        </div>
+        <div class="pagination">
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button>5</button>
+            <button>...</button>
         </div>
     </section>
 
@@ -159,111 +193,116 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Sản phẩm hot</h2>
+                <a href="tat-ca-san-pham.html" class="view-all">Xem tất cả &raquo;</a>
+            </div>
+        </div>
+
+        <!-- Hot Products Grid -->
+        <div class="products-grid-bottom">
+            <!-- Nike Pegasus Trail -->
+            <div class="product-card-hot product-1">
+                <div class="product-badge">Sale</div>
+                <div class="product-image">
+                    <div class="shoe-placeholder">👟</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Nike Pegasus Trail</div>
+                    <div class="product-price">3.600.000 ₫</div>
+                </div>
             </div>
 
-            <!-- Hot Products Grid -->
-            <div class="products-grid-bottom">
-                <!-- Nike Pegasus Trail -->
-                <div class="product-card-hot product-1">
-                    <div class="product-badge">Sale</div>
-                    <div class="product-image">
-                        <div class="shoe-placeholder">👟</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Nike Pegasus Trail</div>
-                        <div class="product-price">3.600.000 ₫</div>
-                    </div>
+            <!-- Nike Quest 5 -->
+            <div class="product-card-hot product-2">
+                <div class="product-badge">Sale</div>
+                <div class="product-image">
+                    <div class="shoe-placeholder">👟</div>
                 </div>
-
-                <!-- Nike Quest 5 -->
-                <div class="product-card-hot product-2">
-                    <div class="product-badge">Sale</div>
-                    <div class="product-image">
-                        <div class="shoe-placeholder">👟</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Nike Quest 5</div>
-                        <div class="product-price">2.500.000 ₫</div>
-                    </div>
+                <div class="product-info">
+                    <div class="product-name">Nike Quest 5</div>
+                    <div class="product-price">2.500.000 ₫</div>
                 </div>
+            </div>
 
-                <!-- Adidas Gazalas Cloud White -->
-                <div class="product-card-hot product-3">
-                    <div class="product-badge">Sale</div>
-                    <div class="product-image">
-                        <div class="shoe-placeholder">👟</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Adidas Gazalas Cloud White</div>
-                        <div class="product-price">3.800.000 ₫</div>
-                    </div>
+            <!-- Adidas Gazalas Cloud White -->
+            <div class="product-card-hot product-3">
+                <div class="product-badge">Sale</div>
+                <div class="product-image">
+                    <div class="shoe-placeholder">👟</div>
                 </div>
+                <div class="product-info">
+                    <div class="product-name">Adidas Gazalas Cloud White</div>
+                    <div class="product-price">3.800.000 ₫</div>
+                </div>
+            </div>
 
-                <!-- Puma Slipstream Green -->
-                <div class="product-card-hot product-4">
-                    <div class="product-badge">Sale</div>
-                    <div class="product-image">
-                        <div class="shoe-placeholder">👟</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Puma Slipstream Green</div>
-                        <div class="product-price">2.800.000 ₫</div>
-                    </div>
+            <!-- Puma Slipstream Green -->
+            <div class="product-card-hot product-4">
+                <div class="product-badge">Sale</div>
+                <div class="product-image">
+                    <div class="shoe-placeholder">👟</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Puma Slipstream Green</div>
+                    <div class="product-price">2.800.000 ₫</div>
                 </div>
             </div>
         </div>
     </section>
+
     <!-- Accessories Section -->
     <section class="accessories" id="other">
+
         <div class="container">
-            <div class="accessories-section">
-                <h2 class="accessories-title">Phụ kiện</h2>
+            <div class="section-header">
+                <h2 class="section-title">Phụ kiện</h2>
+                <a href="tat-ca-phu-kien.html" class="view-all">Xem tất cả &raquo;</a>
             </div>
-            <div class="accessories-grid">
-                <!-- Dây giày flat đen -->
-                <div class="product-card-hot product-5">
-                    <div class="product-image">
-                        <div class="accessory-icon">👟</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Dây giày flat đen</div>
-                        <div class="product-price">90.000 ₫</div>
-                    </div>
+        </div>
+        <div class="accessories-grid">
+            <!-- Dây giày flat đen -->
+            <div class="product-card-hot product-5">
+                <div class="product-image">
+                    <div class="accessory-icon">👟</div>
                 </div>
-
-                <!-- Crep Mark On Bút Tô Đế Giày -->
-                <div class="product-card-hot product-6">
-                    <div class="product-image">
-                        <div class="accessory-icon">🖊️</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Crep Mark On | Bút Tô Đế Giày</div>
-                        <div class="product-price">480.000 ₫</div>
-                    </div>
-                </div>
-
-                <!-- Crep Eraser -->
-                <div class="product-card-hot product-7">
-                    <div class="product-image">
-                        <div class="accessory-icon">🧽</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Crep Eraser | Gôm Tẩy Vệ Sinh</div>
-                        <div class="product-price">320.000 ₫</div>
-                    </div>
-                </div>
-
-                <!-- Crep Cure Kit -->
-                <div class="product-card-hot product-8">
-                    <div class="product-image">
-                        <div class="accessory-icon">🧴</div>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">Crep Cure Kit | Bộ Kit Khử</div>
-                        <div class="product-price">450.000 ₫</div>
-                    </div>
+                <div class="product-info">
+                    <div class="product-name">Dây giày flat đen</div>
+                    <div class="product-price">90.000 ₫</div>
                 </div>
             </div>
+
+            <!-- Crep Mark On Bút Tô Đế Giày -->
+            <div class="product-card-hot product-6">
+                <div class="product-image">
+                    <div class="accessory-icon">🖊️</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Crep Mark On | Bút Tô Đế Giày</div>
+                    <div class="product-price">480.000 ₫</div>
+                </div>
+            </div>
+
+            <!-- Crep Eraser -->
+            <div class="product-card-hot product-7">
+                <div class="product-image">
+                    <div class="accessory-icon">🧽</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Crep Eraser | Gôm Tẩy Vệ Sinh</div>
+                    <div class="product-price">320.000 ₫</div>
+                </div>
+            </div>
+
+            <!-- Crep Cure Kit -->
+            <div class="product-card-hot product-8">
+                <div class="product-image">
+                    <div class="accessory-icon">🧴</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Crep Cure Kit | Bộ Kit Khử</div>
+                    <div class="product-price">450.000 ₫</div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Footer -->

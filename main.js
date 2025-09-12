@@ -3,7 +3,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            const headerOffset = 90; // chiều cao header hoặc số px muốn offset
+            const headerOffset = 80; // chiều cao header hoặc số px muốn offset
             const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
             const offsetPosition = elementPosition - headerOffset;
 
@@ -110,3 +110,149 @@ document.querySelectorAll('.product-card-hot').forEach(card => {
         card.style.transform = 'translateY(0) scale(1)';
     });
 });
+
+let cart = [];
+let isCartOpen = false;
+
+// DOM elements
+const cartButton = document.getElementById('cartButton');
+const cartBadge = document.getElementById('cartBadge');
+const cartDropdown = document.getElementById('cartDropdown');
+
+
+cartButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleCart();
+});
+
+// Close cart when clicking outside
+document.addEventListener('click', () => {
+    if (isCartOpen) {
+        closeCart();
+    }
+});
+
+// Prevent dropdown from closing when clicking inside
+cartDropdown.addEventListener('click', (e) => {
+    e.stopPropagation();
+});
+
+function toggleCart() {
+    isCartOpen = !isCartOpen;
+    cartDropdown.classList.toggle('show', isCartOpen);
+}
+
+function closeCart() {
+    isCartOpen = false;
+    cartDropdown.classList.remove('show');
+}
+
+function addToCart(id, name, price, icon) {
+    const existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            id,
+            name,
+            price,
+            icon,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    showNotification(`Đã thêm ${name} vào giỏ hàng!`);
+
+    // Add bounce animation to cart button
+    cartButton.style.transform = 'scale(1.1)';
+    setTimeout(() => {
+        cartButton.style.transform = 'scale(1)';
+    }, 200);
+}
+
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+    showNotification('Đã xóa sản phẩm khỏi giỏ hàng!');
+}
+
+function updateQuantity(id, change) {
+    const item = cart.find(item => item.id === id);
+    if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            removeFromCart(id);
+        } else {
+            updateCart();
+        }
+    }
+}
+
+function updateCart() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+    // Update badge
+    cartBadge.textContent = totalItems;
+    cartBadge.classList.toggle('show', totalItems > 0);
+
+    // Update cart items display
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <p>Giỏ hàng trống</p>
+                    </div>
+                `;
+        cartFooter.style.display = 'none';
+    } else {
+        cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="item-image">${item.icon}</div>
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">${formatPrice(item.price)}</div>
+                            <div class="item-quantity">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="qty-number">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                <button class="remove-btn" onclick="removeFromCart(${item.id})">Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+        cartFooter.style.display = 'block';
+        cartTotal.textContent = formatPrice(totalPrice);
+    }
+}
+
+function formatPrice(price) {
+    return new Intl.NumberFormat('vi-VN', {
+        style: 'currency',
+        currency: 'VND'
+    }).format(price);
+}
+
+function showNotification(message) {
+    notification.textContent = message;
+    notification.classList.add('show');
+
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, 3000);
+}
+
+function checkout() {
+    if (cart.length === 0) return;
+
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    showNotification(`Thanh toán thành công! Tổng: ${formatPrice(total)}`);
+
+    // Clear cart
+    cart = [];
+    updateCart();
+    closeCart();
+}        
